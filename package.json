@@ -105,7 +105,7 @@
     "stylelint": "^16.25.0",
     "stylelint-config-twbs-bootstrap": "^16.1.0",
     "svgo": "4.1.0",
-    "terser": "^5.47.1",
+    "terser": "^5.51.3",
     "vnu-jar": "26.10.12"
   },
   "files": [
