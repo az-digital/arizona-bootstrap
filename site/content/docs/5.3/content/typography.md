@@ -53,6 +53,25 @@ All HTML headings, `<h1>` through `<h6>`, are available.
 <p class="h6">h6. Bootstrap heading</p>
 {{< /example >}}
 
+### Heading sizes
+
+<span class="badge badge-az-custom">Custom Arizona Bootstrap Styling</span>
+
+Heading sizes come from the Arizona Digital design tokens. They are fluid: each heading grows smoothly from its mobile size at the `sm` breakpoint (576px) to its desktop size at the `xl` breakpoint (1200px). Headings in Garamond Premier Pro (see [mixed headings](#mixed-headings) and [serif headings](#serif-headings) below) use their own, slightly larger scale. All headings are semibold (600).
+
+{{< bs-table >}}
+| Heading | Proxima Nova, mobile → desktop | Garamond Premier Pro, mobile → desktop |
+| --- | --- | --- |
+| `<h1>` | 36px / 44px → 44px / 52px | 40px / 48px → 48px / 56px |
+| `<h2>` | 32px / 40px → 38px / 46px | 36px / 44px → 42px / 50px |
+| `<h3>` | 28px / 36px → 32px / 40px | 32px / 40px → 36px / 44px |
+| `<h4>` | 26px / 34px → 28px / 36px | 28px / 36px → 30px / 38px |
+| `<h5>` | 22px / 30px | 24px / 32px |
+| `<h6>` | 18px / 26px | 20px / 28px |
+{{< /bs-table >}}
+
+Sizes are shown as font size / line height.
+
 ### Mixed headings
 
 <span class="badge badge-az-custom">Custom Arizona Bootstrap Class</span>
@@ -115,7 +134,7 @@ Add the `.az-headings-serif` class to a container (such as `<body>` or any wrapp
 
 ### Switching a single heading's font without a wrapper
 
-Heading font-family reads a shared `--az-heading-font-family` custom property — the same one `.az-headings-serif` sets on a container and `.az-headings-mixed` sets on its `h1`–`h3`/`.h1`–`.h3` descendants above. Setting it directly on one heading works the same way, for a one-off case that doesn't need a wrapping element or a new utility class.
+Heading font-family reads a shared `--az-heading-font-family` custom property — the same one `.az-headings-serif` sets on a container and `.az-headings-mixed` sets on its `h1`–`h3`/`.h1`–`.h3` descendants above. Setting it directly on one heading works the same way, for a one-off case that doesn't need a wrapping element or a new utility class. This changes only the font: the heading keeps the Proxima Nova sizes, because the Garamond Premier Pro sizes come from the `.az-headings-serif` and `.az-headings-mixed` containers.
 
 {{< example >}}
 <h2 style="--az-heading-font-family: garamond-premier-pro, Georgia, 'Times New Roman', serif;">h2. Just this heading, in serif</h2>
