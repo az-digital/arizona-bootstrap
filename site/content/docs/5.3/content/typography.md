@@ -89,7 +89,7 @@ Add the `.az-headings-mixed` class to a container (such as `<body>` or any wrapp
 </div>
 {{< /example >}}
 
-`.h1` through `.h6` classes can also be used in place of the associated HTML element within a container using `.az-headings-mixed`.
+`.h1` through `.h6` classes can also be used in place of the associated HTML element within a container using `.az-headings-mixed`. The class decides both the font and the size, so `<h2 class="h4">` uses Proxima Nova at the `<h4>` size, and `<h4 class="h2">` uses the serif type stack at the `<h2>` size.
 
 {{< example >}}
 <div class="az-headings-mixed">
