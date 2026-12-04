@@ -132,9 +132,23 @@ Add the `.az-headings-serif` class to a container (such as `<body>` or any wrapp
 </div>
 {{< /example >}}
 
+### Nesting heading styles
+
+`.az-headings-mixed` and `.az-headings-serif` can be nested. Headings follow the nearest container, so a section with `.az-headings-mixed` inside a page with `.az-headings-serif` has mixed headings.
+
+{{< example >}}
+<div class="az-headings-serif">
+  <h4>h4. Serif heading</h4>
+  <div class="az-headings-mixed">
+    <h3>h3. Mixed heading, serif</h3>
+    <h4>h4. Mixed heading, Proxima Nova</h4>
+  </div>
+</div>
+{{< /example >}}
+
 ### Switching a single heading's font without a wrapper
 
-Heading font-family reads a shared `--az-heading-font-family` custom property — the same one `.az-headings-serif` sets on a container and `.az-headings-mixed` sets on its `h1`–`h3`/`.h1`–`.h3` descendants above. Setting it directly on one heading works the same way, for a one-off case that doesn't need a wrapping element or a new utility class. This changes only the font: the heading keeps the Proxima Nova sizes, because the Garamond Premier Pro sizes come from the `.az-headings-serif` and `.az-headings-mixed` containers.
+Each heading sets its font from a `--az-heading-font-family` custom property. Setting it directly on one heading switches that heading's font, for a one-off case that doesn't need a wrapping element or a new utility class. This changes only the font, not the size: outside a serif or mixed container, the heading keeps the Proxima Nova sizes.
 
 {{< example >}}
 <h2 style="--az-heading-font-family: garamond-premier-pro, Georgia, 'Times New Roman', serif;">h2. Just this heading, in serif</h2>
@@ -452,6 +466,32 @@ Align terms and descriptions horizontally by using our grid system's predefined 
 In Bootstrap 5, we've enabled responsive font sizes by default, allowing text to scale more naturally across device and viewport sizes. Have a look at the [RFS page]({{< docsref "/getting-started/rfs" >}}) to find out how this works.
 
 ## CSS
+
+### Heading CSS variables
+
+<span class="badge badge-az-custom">Custom Arizona Bootstrap Styling</span>
+
+Each heading level reads its font, size and line height from three CSS variables, shown here for `<h4>`:
+
+- `--az-heading-h4-font-family`
+- `--az-heading-h4-font-size`
+- `--az-heading-h4-line-height`
+
+The root element sets them to the Proxima Nova values, and `.az-headings-mixed` and `.az-headings-serif` set them on their container. A `.h4` class reads the same variables as `<h4>`.
+
+`--az-heading-font-family` sets the font of every heading level that isn't fixed to Garamond Premier Pro. Set it on the root element to change the default heading font, or on an `.az-headings-serif` or `.az-headings-mixed` container to change that container's headings (h4–h6 only, for `.az-headings-mixed`). On any other wrapping element it has no effect, but setting it on a single heading switches that heading's font.
+
+The values they point to are also CSS variables, set on the root element. For `<h4>`, they are `--az-font-size-fluid-h4` and `--az-line-height-fluid-h4` for Proxima Nova, and `--az-font-size-fluid-serif-h4` and `--az-line-height-fluid-serif-h4` for Garamond Premier Pro.
+
+Heading sizes come from the Arizona Digital design tokens and follow the university's brand guidelines, so avoid overriding these variables. If a page needs a different size for one section, set the level's variable on a wrapping element:
+
+{{< example >}}
+<div style="--az-heading-h4-font-size: 1.5rem;">
+  <h4>h4. Heading at 1.5rem</h4>
+</div>
+{{< /example >}}
+
+Change the `--az-font-size-fluid-*` and `--az-line-height-fluid-*` variables only on the root element. The `--az-heading-*` variables read them where those are set, on the root element or a heading style container, so changing them on any other element has no effect.
 
 ### Sass variables
 

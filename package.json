@@ -40,6 +40,7 @@
     "lint": "npm-run-all  --aggregate-output --continue-on-error --parallel js-lint css-lint",
     "svg-minify": "node build/svg-minify.mjs",
     "test": "npm-run-all lint dist docs-build docs-lint",
+    "test:headings": "playwright test --config playwright.headings.config.ts",
     "test:visual": "scripts/vr-url-test.sh",
     "update-deps": "ncu --cooldown 5 -u -x \"bootstrap,eslint,eslint-config-xo,eslint-plugin-unicorn,jquery,sass,stylelint,vnu-jar\"",
     "release-sri": "node build/generate-sri.mjs",

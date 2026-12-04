@@ -6,6 +6,8 @@ import { defineConfig, devices } from '@playwright/test';
 // tests/global-setup.ts and tests/visual-regression.spec.ts.
 export default defineConfig({
   testDir: './tests',
+  // tests/headings.spec.ts has its own config (playwright.headings.config.ts).
+  testMatch: 'visual-regression.spec.ts',
   globalSetup: './tests/global-setup.ts',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
