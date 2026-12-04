@@ -547,7 +547,8 @@ $heading-margins: 1.042em 0 .667em !default;
 // desktop value at xl (clamp() values from the tokens), so no media query is
 // needed. font-size-serif/line-height-serif apply where headings switch to
 // Garamond Premier Pro (.az-headings-serif, and h1-h3 in .az-headings-mixed).
-// Consumed in scss/override/_typography.scss.
+// Consumed in scss/custom/_typography.scss (as CSS variables) and
+// scss/override/_typography.scss.
 $headings-scale: (
   // margin-top matches margin-bottom so h1 spacing is symmetrical, unlike h2-h6.
   1: (font-size: $az-font-size-fluid-h1, line-height: $az-line-height-fluid-h1, font-weight: 600, font-size-serif: $az-font-size-fluid-serif-h1, line-height-serif: $az-line-height-fluid-serif-h1, margin-top: .667em),

@@ -42,11 +42,12 @@ small,
 */
 
 // >> h1 - h6
-// font-family is a shared, inherited custom property (not a plain value),
-// defaulted at :root (see scss/custom/_typography.scss), so
-// .az-headings-mixed/.az-headings-serif can override it once per container
-// instead of once per heading level, and so a single heading can override it
-// directly (e.g. style="--az-heading-font-family: ...").
+// Font, size and line height come from the level's selected custom properties,
+// which :root and the heading mode classes set (see
+// scss/custom/_typography.scss). Each heading copies its level's font into
+// --az-heading-font-family, so a single heading can still switch its font
+// directly (e.g. style="--az-heading-font-family: ..."). A heading class
+// outweighs the element, so <h2 class="h4"> takes every value from level 4.
 h1,
 h2,
 h3,
@@ -65,47 +66,15 @@ h6,
   letter-spacing: 0;
 }
 
-// font-size/line-height/font-weight vary by level, so no custom property here -
-// a page overriding one heading's size can already write font-size directly.
 @each $level, $props in $headings-scale {
   h#{$level},
   .h#{$level} {
-    font-size: map-get($props, font-size);
+    --az-heading-font-family: var(--az-heading-h#{$level}-font-family);
+    font-size: var(--az-heading-h#{$level}-font-size);
     font-weight: #{map-get($props, font-weight)};
-    line-height: map-get($props, line-height);
+    line-height: var(--az-heading-h#{$level}-line-height);
     @if map-has-key($props, margin-top) {
       margin-top: map-get($props, margin-top);
-    }
-  }
-}
-
-// Garamond Premier Pro has its own, slightly larger scale. The container class
-// sits in :where() so it adds no specificity: these rules weigh the same as the
-// plain h1/.h1 rules above, so a component class (e.g. .card-title) still wins
-// over the element and .h1 still wins over <h2 class="h1">, as outside the
-// container. (Not :is(h1, .h1), which would weigh as a class for both.)
-@each $level, $props in $headings-scale {
-  @if map-has-key($props, font-size-serif) {
-    // .az-headings-mixed switches only h1-h3 to serif (see custom/_typography.scss).
-    $containers: if($level <= 3, ".az-headings-serif, .az-headings-mixed", ".az-headings-serif");
-    :where(#{$containers}) h#{$level},
-    :where(#{$containers}) .h#{$level} {
-      font-size: map-get($props, font-size-serif);
-      line-height: map-get($props, line-height-serif);
-    }
-  }
-}
-
-// Larger sizes at $lg for a customized $headings-scale that still uses the
-// font-size-lg/line-height-lg keys (the default scale is fluid and has none).
-@include media-breakpoint-up(lg) {
-  @each $level, $props in $headings-scale {
-    @if map-has-key($props, font-size-lg) {
-      h#{$level},
-      .h#{$level} {
-        font-size: map-get($props, font-size-lg);
-        line-height: map-get($props, line-height-lg);
-      }
     }
   }
 }
