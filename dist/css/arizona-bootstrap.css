@@ -19751,6 +19751,8 @@ a:not(.btn, .nav-link, .page-link, .dropdown-item, .arizona-logo):focus-visible 
 }
 .btn .badge {
   top: 0;
+  display: -ms-flexbox;
+  display: flex;
 }
 
 .btn-sm, .btn-group-sm > .btn {
