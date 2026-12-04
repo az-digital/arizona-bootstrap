@@ -479,6 +479,8 @@ Each heading level reads its font, size and line height from three CSS variables
 
 The root element sets them to the Proxima Nova values, and `.az-headings-mixed` and `.az-headings-serif` set them on their container. A `.h4` class reads the same variables as `<h4>`.
 
+`--az-heading-font-family` sets the font of every heading level that isn't fixed to Garamond Premier Pro. Set it on the root element to change the default heading font, or on an `.az-headings-serif` or `.az-headings-mixed` container to change that container's headings (h4–h6 only, for `.az-headings-mixed`). On any other wrapping element it has no effect, but setting it on a single heading switches that heading's font.
+
 The values they point to are also CSS variables, set on the root element. For `<h4>`, they are `--az-font-size-fluid-h4` and `--az-line-height-fluid-h4` for Proxima Nova, and `--az-font-size-fluid-serif-h4` and `--az-line-height-fluid-serif-h4` for Garamond Premier Pro.
 
 Heading sizes come from the Arizona Digital design tokens and follow the university's brand guidelines, so avoid overriding these variables. If a page needs a different size for one section, set the level's variable on a wrapping element:

@@ -17,15 +17,18 @@
 // an .az-headings-serif page gets mixed headings.
 
 // Selects each level's values for a mode. Levels in $serif-levels get the
-// serif font, and the serif sizes when $headings-scale has them. The others get
-// --az-heading-font-family and the default sizes.
-@mixin az-heading-mode($serif-levels) {
+// serif sizes when $headings-scale has them, and the others the default sizes.
+// Levels in $fixed-serif-levels always get the serif font. The others read
+// --az-heading-font-family, which the var() resolves on the element the mode is
+// set on, so setting that property on the container switches those headings.
+@mixin az-heading-mode($serif-levels, $fixed-serif-levels: ()) {
   @each $level, $props in $headings-scale {
     $serif: index($serif-levels, $level) != null;
+    $fixed-serif: index($fixed-serif-levels, $level) != null;
     $size: if($serif and map-has-key($props, font-size-serif), "font-size-fluid-serif", "font-size-fluid");
     $line-height: if($serif and map-has-key($props, line-height-serif), "line-height-fluid-serif", "line-height-fluid");
 
-    --az-heading-h#{$level}-font-family: #{if($serif, $font-family-serif, var(--az-heading-font-family))};
+    --az-heading-h#{$level}-font-family: #{if($fixed-serif, $font-family-serif, var(--az-heading-font-family))};
     --az-heading-h#{$level}-font-size: var(--az-#{$size}-h#{$level});
     --az-heading-h#{$level}-line-height: var(--az-#{$line-height}-h#{$level});
   }
@@ -34,6 +37,10 @@
 :root {
   // The default heading font tracks the body font.
   --az-heading-font-family: var(--#{$prefix}body-font-family);
+  // The sans heading font that .az-headings-mixed resets to. Resolved here, so
+  // it follows a :root override of --az-heading-font-family but not the serif
+  // font an .az-headings-serif container sets.
+  --az-heading-sans-font-family: var(--az-heading-font-family);
 
   // The heading scale's values, so a site can change one at runtime.
   @each $level, $props in $headings-scale {
@@ -66,13 +73,19 @@
 }
 
 // Container classes: apply to a wrapper (e.g. <body>) to switch its headings.
-// h1-h3 in Garamond Premier Pro, h4-h6 in Proxima Nova.
+// Each sets --az-heading-font-family to its base font, so setting that property
+// on the container itself switches the headings that use the base font.
+
+// h1-h3 in Garamond Premier Pro, h4-h6 in Proxima Nova. The base font is the
+// sans font, even inside an .az-headings-serif container.
 .az-headings-mixed {
-  @include az-heading-mode((1, 2, 3));
+  --az-heading-font-family: var(--az-heading-sans-font-family);
+  @include az-heading-mode((1, 2, 3), (1, 2, 3));
 }
 
 // Every level in Garamond Premier Pro.
 .az-headings-serif {
+  --az-heading-font-family: #{$font-family-serif};
   @include az-heading-mode((1, 2, 3, 4, 5, 6));
 }
 
