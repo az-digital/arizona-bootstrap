@@ -85,11 +85,11 @@ params:
   cdn:
     # See https://www.srihash.org for info on how to generate the hashes
     css:              "https://cdn.digital.arizona.edu/lib/arizona-bootstrap/{{az_version}}/css/arizona-bootstrap.min.css"
-    css_hash:         "sha384-3a/0mSJKLzVJ6s85vKWp6N/Y27OXYl+yYndDPxDNjieM9tqNfXDxGsNV+YQChTjO"
+    css_hash:         "sha384-CEyCt0/8iSZQpfQ3acjOoJ3uVwf8YrKwXhr95bOSMFPPeTSxq7bF4L9rx6QGhQ6F"
     js:               "https://cdn.digital.arizona.edu/lib/arizona-bootstrap/{{az_version}}/js/arizona-bootstrap.min.js"
-    js_hash:          "sha384-hToebtRI7fRX9DwkAzUHAtga9ZdMbmDaUQ7jrue5JIWkUhv4qd6A4Lpm5W2Q3ecs"
+    js_hash:          "sha384-nDerdRDlFYRszty+m/2hCcjvwX23JDXQQNQDRg9cvxVr17b9BzW37dWpvEbDLZlc"
     js_bundle:        "https://cdn.digital.arizona.edu/lib/arizona-bootstrap/{{az_version}}/js/arizona-bootstrap.bundle.min.js"
-    js_bundle_hash:   "sha384-5PUbfpkJJdMfgwsZwvIHCn71U0L6GF89cbs3FIag+PZ+dRz60ODDHuToK1hUGvih"
+    js_bundle_hash:   "sha384-sMiwAwZyoXpp0o47kHOgmbWUiiNKhWtJkn+o4o1vJuTyHskk/lJLJDr4KMmDBX4Z"
     jquery:           "https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"
     jquery_hash:      "sha384-5AkRS45j4ukf+JbWAfHL8P4onPA9p0KwwP7pUdjSQA3ss9edbJUJc/XcYAiheSSz"
     popper:           "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
