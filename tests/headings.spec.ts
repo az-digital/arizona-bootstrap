@@ -136,7 +136,15 @@ test.describe('default heading scale', () => {
       <h4 id="inline-font" style="--az-heading-font-family: monospace">Heading</h4>
       <h4 id="inline-size" style="--az-heading-h4-font-size: 3rem">Heading</h4>
     </div>
-    <div class="az-headings-serif"><h5 id="serif-h5">Heading</h5></div>`);
+    <div class="az-headings-serif"><h5 id="serif-h5">Heading</h5></div>
+    <div class="az-headings-serif" style="--az-heading-font-family: monospace">
+      <h2 id="serif-font-h2">Heading</h2>
+      <h5 id="serif-font-h5">Heading</h5>
+    </div>
+    <div class="az-headings-mixed" style="--az-heading-font-family: monospace">
+      <h2 id="mixed-font-h2">Heading</h2>
+      <h4 id="mixed-font-h4">Heading</h4>
+    </div>`);
     await expectHeading(page, '#scoped-h4', false, [32, SANS[4][1]]);
     await expectHeading(page, '#scoped-c4', false, [32, SANS[4][1]]);
     await expectHeading(page, '#unscoped-h4', false, SANS[4]);
@@ -148,6 +156,31 @@ test.describe('default heading scale', () => {
     expect(inline.fontFamily).toBe('monospace');
     expect([inline.fontSize, inline.lineHeight]).toEqual(SANS[4]);
     await expectHeading(page, '#inline-size', false, [48, SANS[4][1]]);
+    // The font set on a serif container reaches every level, at the serif sizes.
+    for (const [id, size] of [['#serif-font-h2', SERIF[2]], ['#serif-font-h5', SERIF[5]]] as const) {
+      const h = await heading(page, id);
+      expect({ id, fontFamily: h.fontFamily, size: [h.fontSize, h.lineHeight] })
+        .toEqual({ id, fontFamily: 'monospace', size });
+    }
+    // On a mixed container it reaches the sans levels only.
+    await expectHeading(page, '#mixed-font-h2', true, SERIF[2]);
+    const mixed = await heading(page, '#mixed-font-h4');
+    expect([mixed.fontFamily, mixed.fontSize, mixed.lineHeight]).toEqual(['monospace', ...SANS[4]]);
+  });
+
+  test('heading font override at :root', async ({ page }) => {
+    await load(page, css, `<style>:root { --az-heading-font-family: monospace; }</style>
+    <h4 id="default-h4">Heading</h4>
+    <div class="az-headings-mixed"><h2 id="mixed-h2">Heading</h2><h4 id="mixed-h4">Heading</h4></div>
+    <div class="az-headings-serif"><h4 id="serif-h4">Heading</h4>
+      <div class="az-headings-mixed"><h4 id="nested-mixed-h4">Heading</h4></div>
+    </div>`);
+    // Default and mixed sans headings follow it; serif headings keep Garamond.
+    for (const id of ['#default-h4', '#mixed-h4', '#nested-mixed-h4']) {
+      expect({ id, fontFamily: (await heading(page, id)).fontFamily }).toEqual({ id, fontFamily: 'monospace' });
+    }
+    await expectHeading(page, '#mixed-h2', true, SERIF[2]);
+    await expectHeading(page, '#serif-h4', true, SERIF[4]);
   });
 });
 
