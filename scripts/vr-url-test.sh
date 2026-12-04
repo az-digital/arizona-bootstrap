@@ -84,13 +84,13 @@ rm -rf .vr-baselines
 
 echo "Seeding baseline screenshots from '$BEFORE_URL'..." >&2
 VR_BEFORE_URL="$BEFORE_URL" VR_AFTER_URL="$AFTER_URL" VR_PASS=before \
-  npx playwright test --update-snapshots "${GREP_ARGS[@]}"
+  npx playwright test --update-snapshots ${GREP_ARGS[@]+"${GREP_ARGS[@]}"}
 
 #------------------------------------------------------------------------------
 # 2. Screenshot the "after" URL and compare against the baseline.
 
 echo "Comparing '$AFTER_URL' against the '$BEFORE_URL' baseline..." >&2
 VR_BEFORE_URL="$BEFORE_URL" VR_AFTER_URL="$AFTER_URL" VR_PASS=after \
-  npx playwright test "${GREP_ARGS[@]}"
+  npx playwright test ${GREP_ARGS[@]+"${GREP_ARGS[@]}"}
 
 echo "Visual regression passed: no differences from '$BEFORE_URL'." >&2
