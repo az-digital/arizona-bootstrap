@@ -20,10 +20,14 @@ if (PASS !== 'before' && PASS !== 'after') {
 }
 
 const targetBase = (PASS === 'before' ? BEFORE_URL : AFTER_URL).replace(/\/$/, '');
-// The site's base path with a trailing slash, e.g. '/arizona-bootstrap/main/'.
+// The site's base path with a trailing slash: '/arizona-bootstrap/main/' for
+// a review site, '/' for a site served from the root.
 const targetBasePath = `${new URL(targetBase).pathname.replace(/\/$/, '')}/`;
-// What targetBasePath is rewritten to in page text before screenshotting.
-const NEUTRAL_BASE_PATH = '/arizona-bootstrap/vr-base/';
+// Matches '<base path>docs/' where it starts a path in page text, capturing
+// the character before it (see the rewrite in the test below).
+const BASE_DOCS_PATTERN = `(^|[\\s"'\`(=])${`${targetBasePath}docs/`.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`;
+// What '<base path>docs/' is rewritten to, on both passes.
+const NEUTRAL_DOCS_PATH = '/vr-base/docs/';
 const pages: string[] = JSON.parse(
   fs.readFileSync(path.join(__dirname, '.vr-pages.json'), 'utf-8'),
 );
@@ -42,24 +46,27 @@ test.describe(`Visual regression (${PASS}: ${targetBase})`, () => {
       await page.waitForTimeout(500);
 
       // Code samples print absolute asset URLs that include the deployed
-      // site's base path (e.g. /arizona-bootstrap/main/docs/... vs
-      // /arizona-bootstrap/issue/1234/docs/...), so they would differ between
-      // any two review sites. Rewrite that prefix in visible text to a
-      // neutral one on both passes, so only real changes to code samples show
-      // up as differences.
-      if (targetBasePath !== '/') {
-        await page.evaluate(
-          ([from, to]) => {
-            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-              if (node.nodeValue?.includes(from)) {
-                node.nodeValue = node.nodeValue.split(from).join(to);
-              }
+      // site's base path (e.g. /arizona-bootstrap/main/docs/... on a review
+      // site, /docs/... on a site served from /), so they would differ
+      // between any two sites. Rewrite '<base path>docs/' in visible text to
+      // a neutral path on both passes, so only real changes to code samples
+      // show up as differences. Only rewrite it where it starts a path (at
+      // the start of the text or after a quote, space, '(' or '='), so a
+      // root site doesn't also rewrite text like 'getbootstrap.com/docs/'.
+      await page.evaluate(
+        ([source, to]) => {
+          const pattern = new RegExp(source, 'g');
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const text = node.nodeValue ?? '';
+            const replaced = text.replace(pattern, `$1${to}`);
+            if (replaced !== text) {
+              node.nodeValue = replaced;
             }
-          },
-          [targetBasePath, NEUTRAL_BASE_PATH],
-        );
-      }
+          }
+        },
+        [BASE_DOCS_PATTERN, NEUTRAL_DOCS_PATH],
+      );
 
       const snapshotName = `${pagePath.replace(/\//g, '-').replace(/^-/, '') || 'index'}.png`;
       await expect(page).toHaveScreenshot(snapshotName, {
