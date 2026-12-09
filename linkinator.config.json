@@ -1,5 +1,7 @@
 {
     "recurse": true,
+    "concurrency": 25,
+    "retryErrors": true,
     "skip": [
         "^(?!http://(localhost|127\\.0\\.0\\.1))",
         "/docs/2\\.0/",
