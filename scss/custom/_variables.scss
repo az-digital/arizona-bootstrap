@@ -1,3 +1,8 @@
+// Heading tokens copied ahead of the next design token update. Imported here,
+// not in arizona-bootstrap.scss, so custom builds that import design-tokens and
+// custom/variables themselves get them too. Temporary; see the file.
+@import "../design-tokens-headings";
+
 /*
 * > COLORS
 */
@@ -537,17 +542,20 @@ $font-family-serif: garamond-premier-pro, Georgia, "Times New Roman", serif !def
 $heading-margins: 1.042em 0 .667em !default;
 
 // >> Heading type scale
-// Mobile-first font-size/line-height/font-weight per heading level; h1-h3 pick up
-// larger font-size-lg/line-height-lg at the $lg breakpoint. h4-h6 stay constant.
+// font-size/line-height/font-weight per heading level, from the design tokens.
+// Sizes are fluid: each grows from its mobile value at the sm breakpoint to its
+// desktop value at xl (clamp() values from the tokens), so no media query is
+// needed. font-size-serif/line-height-serif apply where headings switch to
+// Garamond Premier Pro (.az-headings-serif, and h1-h3 in .az-headings-mixed).
 // Consumed in scss/override/_typography.scss.
 $headings-scale: (
   // margin-top matches margin-bottom so h1 spacing is symmetrical, unlike h2-h6.
-  1: (font-size: 3rem, line-height: 3.5rem, font-weight: 600, font-size-lg: 4rem, line-height-lg: 4.625rem, margin-top: .667em),
-  2: (font-size: 2.375rem, line-height: 2.875rem, font-weight: 600, font-size-lg: 3.25rem, line-height-lg: 3.875rem),
-  3: (font-size: 1.875rem, line-height: 2.375rem, font-weight: 600, font-size-lg: 2.5rem, line-height-lg: 3.125rem),
-  4: (font-size: 1.75rem, line-height: 2.25rem, font-weight: 600),
-  5: (font-size: 1.375rem, line-height: 1.875rem, font-weight: 600),
-  6: (font-size: 1.125rem, line-height: 1.625rem, font-weight: 600)
+  1: (font-size: $az-font-size-fluid-h1, line-height: $az-line-height-fluid-h1, font-weight: 600, font-size-serif: $az-font-size-fluid-serif-h1, line-height-serif: $az-line-height-fluid-serif-h1, margin-top: .667em),
+  2: (font-size: $az-font-size-fluid-h2, line-height: $az-line-height-fluid-h2, font-weight: 600, font-size-serif: $az-font-size-fluid-serif-h2, line-height-serif: $az-line-height-fluid-serif-h2),
+  3: (font-size: $az-font-size-fluid-h3, line-height: $az-line-height-fluid-h3, font-weight: 600, font-size-serif: $az-font-size-fluid-serif-h3, line-height-serif: $az-line-height-fluid-serif-h3),
+  4: (font-size: $az-font-size-fluid-h4, line-height: $az-line-height-fluid-h4, font-weight: 600, font-size-serif: $az-font-size-fluid-serif-h4, line-height-serif: $az-line-height-fluid-serif-h4),
+  5: (font-size: $az-font-size-fluid-h5, line-height: $az-line-height-fluid-h5, font-weight: 600, font-size-serif: $az-font-size-fluid-serif-h5, line-height-serif: $az-line-height-fluid-serif-h5),
+  6: (font-size: $az-font-size-fluid-h6, line-height: $az-line-height-fluid-h6, font-weight: 600, font-size-serif: $az-font-size-fluid-serif-h6, line-height-serif: $az-line-height-fluid-serif-h6)
 ) !default;
 
 /*

@@ -1,5 +1,5 @@
 /*!
-  * Arizona Bootstrap v5.3.0 (https://github.com/az-digital/arizona-bootstrap)
+  * Arizona Bootstrap v5.3.1 (https://github.com/az-digital/arizona-bootstrap)
   * Copyright 2026 The Arizona Board of Regents on behalf of The University of Arizona
   * Licensed under MIT (https://github.com/az-digital/arizona-bootstrap/blob/main/LICENSE)
   */
@@ -7252,11 +7252,12 @@
     }
 
     // Check accordion dropdown
-    var targetButton = target.querySelectorAll('button');
-    if (targetButton[0] === null) {
+    // A hash that names some other element (a docs heading, say) has no button.
+    var targetButton = target.querySelector('button');
+    if (!targetButton) {
       return null;
     }
-    if (!targetButton[0].classList.contains('collapsed')) {
+    if (!targetButton.classList.contains('collapsed')) {
       return null; // Do nothing if the panel is already opened.
     }
     var toggle = target.matches(COLLAPSE_TOGGLE_SELECTOR$1) ? target : target.querySelector(COLLAPSE_TOGGLE_SELECTOR$1);

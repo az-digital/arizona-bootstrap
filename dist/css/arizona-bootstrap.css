@@ -19201,6 +19201,9 @@ img:not(.card-img, .card-img-top, .card-img-bottom) {
 .az-headings-mixed .h3 {
   --az-heading-font-family: garamond-premier-pro, Georgia, Times New Roman, serif;
 }
+.az-headings-mixed :where(h1, .h1, h2, .h2, h3, .h3):is(.h4, .h5, .h6) {
+  --az-heading-font-family: inherit;
+}
 
 .az-list-triangles, .ul-triangles {
   overflow: hidden;
@@ -19336,31 +19339,31 @@ h6,
 
 h1,
 .h1 {
-  font-size: 3rem;
+  font-size: clamp(2.25rem, 1.7885rem + 1.2821vw, 2.75rem);
   font-weight: 600;
-  line-height: 3.5rem;
+  line-height: clamp(2.75rem, 2.2885rem + 1.2821vw, 3.25rem);
   margin-top: 0.667em;
 }
 
 h2,
 .h2 {
-  font-size: 2.375rem;
+  font-size: clamp(2rem, 1.6538rem + 0.9615vw, 2.375rem);
   font-weight: 600;
-  line-height: 2.875rem;
+  line-height: clamp(2.5rem, 2.1538rem + 0.9615vw, 2.875rem);
 }
 
 h3,
 .h3 {
-  font-size: 1.875rem;
+  font-size: clamp(1.75rem, 1.5192rem + 0.641vw, 2rem);
   font-weight: 600;
-  line-height: 2.375rem;
+  line-height: clamp(2.25rem, 2.0192rem + 0.641vw, 2.5rem);
 }
 
 h4,
 .h4 {
-  font-size: 1.75rem;
+  font-size: clamp(1.625rem, 1.5096rem + 0.3205vw, 1.75rem);
   font-weight: 600;
-  line-height: 2.25rem;
+  line-height: clamp(2.125rem, 2.0096rem + 0.3205vw, 2.25rem);
 }
 
 h5,
@@ -19377,23 +19380,42 @@ h6,
   line-height: 1.625rem;
 }
 
-@media (min-width: 992px) {
-  h1,
-  .h1 {
-    font-size: 4rem;
-    line-height: 4.625rem;
-  }
-  h2,
-  .h2 {
-    font-size: 3.25rem;
-    line-height: 3.875rem;
-  }
-  h3,
-  .h3 {
-    font-size: 2.5rem;
-    line-height: 3.125rem;
-  }
+:where(.az-headings-serif, .az-headings-mixed) h1,
+:where(.az-headings-serif, .az-headings-mixed) .h1 {
+  font-size: clamp(2.5rem, 2.0385rem + 1.2821vw, 3rem);
+  line-height: clamp(3rem, 2.5385rem + 1.2821vw, 3.5rem);
 }
+
+:where(.az-headings-serif, .az-headings-mixed) h2,
+:where(.az-headings-serif, .az-headings-mixed) .h2 {
+  font-size: clamp(2.25rem, 1.9038rem + 0.9615vw, 2.625rem);
+  line-height: clamp(2.75rem, 2.4038rem + 0.9615vw, 3.125rem);
+}
+
+:where(.az-headings-serif, .az-headings-mixed) h3,
+:where(.az-headings-serif, .az-headings-mixed) .h3 {
+  font-size: clamp(2rem, 1.7692rem + 0.641vw, 2.25rem);
+  line-height: clamp(2.5rem, 2.2692rem + 0.641vw, 2.75rem);
+}
+
+:where(.az-headings-serif) h4,
+:where(.az-headings-serif) .h4 {
+  font-size: clamp(1.75rem, 1.6346rem + 0.3205vw, 1.875rem);
+  line-height: clamp(2.25rem, 2.1346rem + 0.3205vw, 2.375rem);
+}
+
+:where(.az-headings-serif) h5,
+:where(.az-headings-serif) .h5 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+:where(.az-headings-serif) h6,
+:where(.az-headings-serif) .h6 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
 /*
 * > LINKS
 */
@@ -19729,6 +19751,8 @@ a:not(.btn, .nav-link, .page-link, .dropdown-item, .arizona-logo):focus-visible 
 }
 .btn .badge {
   top: 0;
+  display: -ms-flexbox;
+  display: flex;
 }
 
 .btn-sm, .btn-group-sm > .btn {

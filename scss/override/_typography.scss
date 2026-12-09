@@ -79,6 +79,25 @@ h6,
   }
 }
 
+// Garamond Premier Pro has its own, slightly larger scale. The container class
+// sits in :where() so it adds no specificity: these rules weigh the same as the
+// plain h1/.h1 rules above, so a component class (e.g. .card-title) still wins
+// over the element and .h1 still wins over <h2 class="h1">, as outside the
+// container. (Not :is(h1, .h1), which would weigh as a class for both.)
+@each $level, $props in $headings-scale {
+  @if map-has-key($props, font-size-serif) {
+    // .az-headings-mixed switches only h1-h3 to serif (see custom/_typography.scss).
+    $containers: if($level <= 3, ".az-headings-serif, .az-headings-mixed", ".az-headings-serif");
+    :where(#{$containers}) h#{$level},
+    :where(#{$containers}) .h#{$level} {
+      font-size: map-get($props, font-size-serif);
+      line-height: map-get($props, line-height-serif);
+    }
+  }
+}
+
+// Larger sizes at $lg for a customized $headings-scale that still uses the
+// font-size-lg/line-height-lg keys (the default scale is fluid and has none).
 @include media-breakpoint-up(lg) {
   @each $level, $props in $headings-scale {
     @if map-has-key($props, font-size-lg) {

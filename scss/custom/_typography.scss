@@ -33,6 +33,13 @@
   .h3 {
     --az-heading-font-family: #{$font-family-serif};
   }
+
+  // A heading class sets the visual level, so an h1-h3 element styled as
+  // .h4-.h6 keeps the container's (non-serif) font, matching its .h4-.h6 size.
+  // :where() keeps this at two classes, enough to beat the element rules above.
+  :where(h1, h2, h3):is(.h4, .h5, .h6) {
+    --az-heading-font-family: inherit;
+  }
 }
 
 // >> Lists

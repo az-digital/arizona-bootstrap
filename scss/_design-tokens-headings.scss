@@ -1,0 +1,88 @@
+// Heading type scale tokens, copied ahead of time from az-digital/design#235,
+// which hasn't merged yet. The lines below are that PR's heading tokens,
+// copied from its packages/tokens/dist/tokens.scss, with two changes:
+// - !default, so the real tokens win once scss/_design-tokens.scss has them.
+// - The middle value of each clamp() is wrapped in calc(). The docs site
+//   compiles Sass with Hugo's libsass, which otherwise tries to add rem and
+//   vw and fails ("Incompatible units"). Dart Sass compiles both to the same
+//   CSS. The token build in az-digital/design should make the same change.
+// Source: https://github.com/az-digital/design/blob/20455ecdc3f6e576eed50b566c3f7828ec07c238/packages/tokens/dist/tokens.scss
+//
+// Temporary: when the design token pin is bumped to a commit that includes
+// these tokens, delete this file, its import at the top of
+// scss/custom/_variables.scss, and its line in .stylelintignore.
+
+// fusv-disable
+$az-line-height-h1: 3.25rem !default; // Line height for the primary page heading (H1) for desktop layouts using Proxima Nova.
+$az-line-height-h2: 2.875rem !default; // Line height for the secondary heading (H2) for major content sections in desktop layouts using Proxima Nova.
+$az-line-height-h3: 2.5rem !default; // Line height for the third-level heading (H3) for subsections within content sections in desktop layouts using Proxima Nova.
+$az-line-height-h4: 2.25rem !default; // Line height for the fourth-level heading (H4) for nested subsections in desktop layouts using Proxima Nova.
+$az-line-height-h5: 1.875rem !default; // Line height for the fifth-level heading (H5) for content subdivisions within H4 sections in desktop layouts using Proxima Nova.
+$az-line-height-h6: 1.625rem !default; // Line height for the sixth-level heading (H6) for content subdivisions within H5 sections in desktop layouts using Proxima Nova.
+$az-line-height-serif-h1: 3.5rem !default; // Line height for the primary page heading (H1) for desktop layouts using Garamond Premier Pro.
+$az-line-height-serif-h2: 3.125rem !default; // Line height for the secondary heading (H2) for major content sections in desktop layouts using Garamond Premier Pro.
+$az-line-height-serif-h3: 2.75rem !default; // Line height for the third-level heading (H3) for subsections within content sections in desktop layouts using Garamond Premier Pro.
+$az-line-height-serif-h4: 2.375rem !default; // Line height for the fourth-level heading (H4) for nested subsections in desktop layouts using Garamond Premier Pro.
+$az-line-height-serif-h5: 2rem !default; // Line height for the fifth-level heading (H5) for content subdivisions within H4 sections in desktop layouts using Garamond Premier Pro.
+$az-line-height-serif-h6: 1.75rem !default; // Line height for the sixth-level heading (H6) for content subdivisions within H5 sections in desktop layouts using Garamond Premier Pro.
+$az-line-height-fluid-h1-min: 2.75rem !default; // Line height for the primary page heading (H1) for mobile layouts using Proxima Nova.
+$az-line-height-fluid-h2-min: 2.5rem !default; // Line height for the secondary heading (H2) for major content sections in mobile layouts using Proxima Nova.
+$az-line-height-fluid-h3-min: 2.25rem !default; // Line height for the third-level heading (H3) for subsections within content sections in mobile layouts using Proxima Nova.
+$az-line-height-fluid-h4-min: 2.125rem !default; // Line height for the fourth-level heading (H4) for nested subsections in mobile layouts using Proxima Nova.
+$az-line-height-fluid-h5-min: 1.875rem !default; // Line height for the fifth-level heading (H5) for content subdivisions within H4 sections in mobile layouts using Proxima Nova.
+$az-line-height-fluid-h6-min: 1.625rem !default; // Line height for the sixth-level heading (H6) for content subdivisions within H5 sections in mobile layouts using Proxima Nova.
+$az-line-height-fluid-serif-h1-min: 3rem !default; // Line height for the primary page heading (H1) for mobile layouts using Garamond Premier Pro.
+$az-line-height-fluid-serif-h2-min: 2.75rem !default; // Line height for the secondary heading (H2) for major content sections in mobile layouts using Garamond Premier Pro.
+$az-line-height-fluid-serif-h3-min: 2.5rem !default; // Line height for the third-level heading (H3) for subsections within content sections in mobile layouts using Garamond Premier Pro.
+$az-line-height-fluid-serif-h4-min: 2.25rem !default; // Line height for the fourth-level heading (H4) for nested subsections in mobile layouts using Garamond Premier Pro.
+$az-line-height-fluid-serif-h5-min: 2rem !default; // Line height for the fifth-level heading (H5) for content subdivisions within H4 sections in mobile layouts using Garamond Premier Pro.
+$az-line-height-fluid-serif-h6-min: 1.75rem !default; // Line height for the sixth-level heading (H6) for content subdivisions within H5 sections in mobile layouts using Garamond Premier Pro.
+$az-font-size-h6: 1.125rem !default; // Font size for the sixth-level heading (H6) for content subdivisions within H5 sections in desktop layouts using Proxima Nova.
+$az-font-size-h5: 1.375rem !default; // Font size for the fifth-level heading (H5) for content subdivisions within H4 sections in desktop layouts using Proxima Nova.
+$az-font-size-h4: 1.75rem !default; // Font size for the fourth-level heading (H4) for nested subsections in desktop layouts using Proxima Nova.
+$az-font-size-h3: 2rem !default; // Font size for the third-level heading (H3) for subsections within content sections in desktop layouts using Proxima Nova.
+$az-font-size-h2: 2.375rem !default; // Font size for the secondary heading (H2) for major content sections in desktop layouts using Proxima Nova.
+$az-font-size-h1: 2.75rem !default; // Font size for the primary page heading (H1) for desktop layouts using Proxima Nova.
+$az-font-size-serif-h1: 3rem !default; // Font size for the primary page heading (H1) for desktop layouts using Garamond Premier Pro.
+$az-font-size-serif-h2: 2.625rem !default; // Font size for the secondary heading (H2) for major content sections in desktop layouts using Garamond Premier Pro.
+$az-font-size-serif-h3: 2.25rem !default; // Font size for the third-level heading (H3) for subsections within content sections in desktop layouts using Garamond Premier Pro.
+$az-font-size-serif-h4: 1.875rem !default; // Font size for the fourth-level heading (H4) for nested subsections in desktop layouts using Garamond Premier Pro.
+$az-font-size-serif-h5: 1.5rem !default; // Font size for the fifth-level heading (H5) for content subdivisions within H4 sections in desktop layouts using Garamond Premier Pro.
+$az-font-size-serif-h6: 1.25rem !default; // Font size for the sixth-level heading (H6) for content subdivisions within H5 sections in desktop layouts using Garamond Premier Pro.
+$az-font-size-fluid-h1-min: 2.25rem !default; // Font size for the primary page heading (H1) for mobile layouts using Proxima Nova.
+$az-font-size-fluid-h2-min: 2rem !default; // Font size for the secondary heading (H2) for major content sections in mobile layouts using Proxima Nova.
+$az-font-size-fluid-h3-min: 1.75rem !default; // Font size for the third-level heading (H3) for subsections within content sections in mobile layouts using Proxima Nova.
+$az-font-size-fluid-h4-min: 1.625rem !default; // Font size for the fourth-level heading (H4) for nested subsections in mobile layouts using Proxima Nova.
+$az-font-size-fluid-h5-min: 1.375rem !default; // Font size for the fifth-level heading (H5) for content subdivisions within H4 sections in mobile layouts using Proxima Nova.
+$az-font-size-fluid-h6-min: 1.125rem !default; // Font size for the sixth-level heading (H6) for content subdivisions within H5 sections in mobile layouts using Proxima Nova.
+$az-font-size-fluid-serif-h1-min: 2.5rem !default; // Font size for the primary page heading (H1) for mobile layouts using Garamond Premier Pro.
+$az-font-size-fluid-serif-h2-min: 2.25rem !default; // Font size for the secondary heading (H2) for major content sections in mobile layouts using Garamond Premier Pro.
+$az-font-size-fluid-serif-h3-min: 2rem !default; // Font size for the third-level heading (H3) for subsections within content sections in mobile layouts using Garamond Premier Pro.
+$az-font-size-fluid-serif-h4-min: 1.75rem !default; // Font size for the fourth-level heading (H4) for nested subsections in mobile layouts using Garamond Premier Pro.
+$az-font-size-fluid-serif-h5-min: 1.5rem !default; // Font size for the fifth-level heading (H5) for content subdivisions within H4 sections in mobile layouts using Garamond Premier Pro.
+$az-font-size-fluid-serif-h6-min: 1.25rem !default; // Font size for the sixth-level heading (H6) for content subdivisions within H5 sections in mobile layouts using Garamond Premier Pro.
+$az-line-height-fluid-serif-h1: clamp($az-line-height-fluid-serif-h1-min, calc(2.5385rem + 1.2821vw), $az-line-height-serif-h1) !default; // Fluid type scale: 48px at 576px wide to 56px at 1200px.
+$az-line-height-fluid-serif-h2: clamp($az-line-height-fluid-serif-h2-min, calc(2.4038rem + 0.9615vw), $az-line-height-serif-h2) !default; // Fluid type scale: 44px at 576px wide to 50px at 1200px.
+$az-line-height-fluid-serif-h3: clamp($az-line-height-fluid-serif-h3-min, calc(2.2692rem + 0.641vw), $az-line-height-serif-h3) !default; // Fluid type scale: 40px at 576px wide to 44px at 1200px.
+$az-line-height-fluid-serif-h4: clamp($az-line-height-fluid-serif-h4-min, calc(2.1346rem + 0.3205vw), $az-line-height-serif-h4) !default; // Fluid type scale: 36px at 576px wide to 38px at 1200px.
+$az-line-height-fluid-serif-h5: $az-line-height-serif-h5 !default; // Fluid type scale: the same at every width (32px).
+$az-line-height-fluid-serif-h6: $az-line-height-serif-h6 !default; // Fluid type scale: the same at every width (28px).
+$az-line-height-fluid-h1: clamp($az-line-height-fluid-h1-min, calc(2.2885rem + 1.2821vw), $az-line-height-h1) !default; // Fluid type scale: 44px at 576px wide to 52px at 1200px.
+$az-line-height-fluid-h2: clamp($az-line-height-fluid-h2-min, calc(2.1538rem + 0.9615vw), $az-line-height-h2) !default; // Fluid type scale: 40px at 576px wide to 46px at 1200px.
+$az-line-height-fluid-h3: clamp($az-line-height-fluid-h3-min, calc(2.0192rem + 0.641vw), $az-line-height-h3) !default; // Fluid type scale: 36px at 576px wide to 40px at 1200px.
+$az-line-height-fluid-h4: clamp($az-line-height-fluid-h4-min, calc(2.0096rem + 0.3205vw), $az-line-height-h4) !default; // Fluid type scale: 34px at 576px wide to 36px at 1200px.
+$az-line-height-fluid-h5: $az-line-height-h5 !default; // Fluid type scale: the same at every width (30px).
+$az-line-height-fluid-h6: $az-line-height-h6 !default; // Fluid type scale: the same at every width (26px).
+$az-font-size-fluid-serif-h1: clamp($az-font-size-fluid-serif-h1-min, calc(2.0385rem + 1.2821vw), $az-font-size-serif-h1) !default; // Fluid type scale: 40px at 576px wide to 48px at 1200px.
+$az-font-size-fluid-serif-h2: clamp($az-font-size-fluid-serif-h2-min, calc(1.9038rem + 0.9615vw), $az-font-size-serif-h2) !default; // Fluid type scale: 36px at 576px wide to 42px at 1200px.
+$az-font-size-fluid-serif-h3: clamp($az-font-size-fluid-serif-h3-min, calc(1.7692rem + 0.641vw), $az-font-size-serif-h3) !default; // Fluid type scale: 32px at 576px wide to 36px at 1200px.
+$az-font-size-fluid-serif-h4: clamp($az-font-size-fluid-serif-h4-min, calc(1.6346rem + 0.3205vw), $az-font-size-serif-h4) !default; // Fluid type scale: 28px at 576px wide to 30px at 1200px.
+$az-font-size-fluid-serif-h5: $az-font-size-serif-h5 !default; // Fluid type scale: the same at every width (24px).
+$az-font-size-fluid-serif-h6: $az-font-size-serif-h6 !default; // Fluid type scale: the same at every width (20px).
+$az-font-size-fluid-h1: clamp($az-font-size-fluid-h1-min, calc(1.7885rem + 1.2821vw), $az-font-size-h1) !default; // Fluid type scale: 36px at 576px wide to 44px at 1200px.
+$az-font-size-fluid-h2: clamp($az-font-size-fluid-h2-min, calc(1.6538rem + 0.9615vw), $az-font-size-h2) !default; // Fluid type scale: 32px at 576px wide to 38px at 1200px.
+$az-font-size-fluid-h3: clamp($az-font-size-fluid-h3-min, calc(1.5192rem + 0.641vw), $az-font-size-h3) !default; // Fluid type scale: 28px at 576px wide to 32px at 1200px.
+$az-font-size-fluid-h4: clamp($az-font-size-fluid-h4-min, calc(1.5096rem + 0.3205vw), $az-font-size-h4) !default; // Fluid type scale: 26px at 576px wide to 28px at 1200px.
+$az-font-size-fluid-h5: $az-font-size-h5 !default; // Fluid type scale: the same at every width (22px).
+$az-font-size-fluid-h6: $az-font-size-h6 !default; // Fluid type scale: the same at every width (18px).
+// fusv-enable
