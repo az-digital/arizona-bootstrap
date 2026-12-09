@@ -5442,11 +5442,12 @@
     }
 
     // Check accordion dropdown
-    var targetButton = target.querySelectorAll('button');
-    if (targetButton[0] === null) {
+    // A hash that names some other element (a docs heading, say) has no button.
+    var targetButton = target.querySelector('button');
+    if (!targetButton) {
       return null;
     }
-    if (!targetButton[0].classList.contains('collapsed')) {
+    if (!targetButton.classList.contains('collapsed')) {
       return null; // Do nothing if the panel is already opened.
     }
     var toggle = target.matches(COLLAPSE_TOGGLE_SELECTOR$1) ? target : target.querySelector(COLLAPSE_TOGGLE_SELECTOR$1);
