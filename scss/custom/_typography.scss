@@ -7,39 +7,86 @@
   hyphens: auto;
 }
 
-// >> Serif headings
-// Default: headings track the body font via the live --bs-body-font-family
-// custom property, so overriding that alone also changes heading font.
+// >> Heading modes
+// Each heading level reads three "selected" custom properties, for example
+// --az-heading-h4-font-size, --az-heading-h4-line-height and
+// --az-heading-h4-font-family (see scss/override/_typography.scss). :root
+// selects the default Proxima Nova values, and the mode classes below select
+// their own values on the container. Descendants inherit the selection from
+// the nearest container, so modes nest: an .az-headings-mixed section inside
+// an .az-headings-serif page gets mixed headings.
+
+// Selects each level's values for a mode. Levels in $serif-levels get the
+// serif sizes when $headings-scale has them, and the others the default sizes.
+// Levels in $fixed-serif-levels always get the serif font. The others read
+// --az-heading-font-family, which the var() resolves on the element the mode is
+// set on, so setting that property on the container switches those headings.
+@mixin az-heading-mode($serif-levels, $fixed-serif-levels: ()) {
+  @each $level, $props in $headings-scale {
+    $serif: index($serif-levels, $level) != null;
+    $fixed-serif: index($fixed-serif-levels, $level) != null;
+    $size: if($serif and map-has-key($props, font-size-serif), "font-size-fluid-serif", "font-size-fluid");
+    $line-height: if($serif and map-has-key($props, line-height-serif), "line-height-fluid-serif", "line-height-fluid");
+
+    --az-heading-h#{$level}-font-family: #{if($fixed-serif, $font-family-serif, var(--az-heading-font-family))};
+    --az-heading-h#{$level}-font-size: var(--az-#{$size}-h#{$level});
+    --az-heading-h#{$level}-line-height: var(--az-#{$line-height}-h#{$level});
+  }
+}
+
 :root {
+  // The default heading font tracks the body font.
   --az-heading-font-family: var(--#{$prefix}body-font-family);
+  // The sans heading font that .az-headings-mixed resets to. Resolved here, so
+  // it follows a :root override of --az-heading-font-family but not the serif
+  // font an .az-headings-serif container sets.
+  --az-heading-sans-font-family: var(--az-heading-font-family);
+
+  // The heading scale's values, so a site can change one at runtime.
+  @each $level, $props in $headings-scale {
+    --az-font-size-fluid-h#{$level}: #{map-get($props, font-size)};
+    --az-line-height-fluid-h#{$level}: #{map-get($props, line-height)};
+    @if map-has-key($props, font-size-serif) {
+      --az-font-size-fluid-serif-h#{$level}: #{map-get($props, font-size-serif)};
+    }
+    @if map-has-key($props, line-height-serif) {
+      --az-line-height-fluid-serif-h#{$level}: #{map-get($props, line-height-serif)};
+    }
+  }
+
+  @include az-heading-mode(());
 }
 
-// Container classes: apply to a wrapper (e.g. <body>) to switch descendant
-// headings to serif, by overriding the --az-heading-font-family custom
-// property each heading reads (see scss/override/_typography.scss).
-.az-headings-serif {
-  // All heading levels. Set once and inherited - no need to target h1-h6 individually.
-  --az-heading-font-family: #{$font-family-serif};
+// Larger default sizes at $lg for a customized $headings-scale that still uses
+// the font-size-lg/line-height-lg keys (the default scale is fluid and has none).
+@include media-breakpoint-up(lg) {
+  :root {
+    @each $level, $props in $headings-scale {
+      @if map-has-key($props, font-size-lg) {
+        --az-font-size-fluid-h#{$level}: #{map-get($props, font-size-lg)};
+      }
+      @if map-has-key($props, line-height-lg) {
+        --az-line-height-fluid-h#{$level}: #{map-get($props, line-height-lg)};
+      }
+    }
+  }
 }
 
+// Container classes: apply to a wrapper (e.g. <body>) to switch its headings.
+// Each sets --az-heading-font-family to its base font, so setting that property
+// on the container itself switches the headings that use the base font.
+
+// h1-h3 in Garamond Premier Pro, h4-h6 in Proxima Nova. The base font is the
+// sans font, even inside an .az-headings-serif container.
 .az-headings-mixed {
-  // h1-h3 only; h4-h6 stay Proxima Nova, so this has to target those levels
-  // directly rather than relying on inheritance from the container.
-  h1,
-  h2,
-  h3,
-  .h1,
-  .h2,
-  .h3 {
-    --az-heading-font-family: #{$font-family-serif};
-  }
+  --az-heading-font-family: var(--az-heading-sans-font-family);
+  @include az-heading-mode((1, 2, 3), (1, 2, 3));
+}
 
-  // A heading class sets the visual level, so an h1-h3 element styled as
-  // .h4-.h6 keeps the container's (non-serif) font, matching its .h4-.h6 size.
-  // :where() keeps this at two classes, enough to beat the element rules above.
-  :where(h1, h2, h3):is(.h4, .h5, .h6) {
-    --az-heading-font-family: inherit;
-  }
+// Every level in Garamond Premier Pro.
+.az-headings-serif {
+  --az-heading-font-family: #{$font-family-serif};
+  @include az-heading-mode((1, 2, 3, 4, 5, 6));
 }
 
 // >> Lists
