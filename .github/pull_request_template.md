@@ -105,7 +105,6 @@ npm run docs        # result:
 - [ ] Affects **Arizona Quickstart** (az-digital/az_quickstart): linked an az_quickstart issue or PR, or explained why none is needed
 - [ ] Affects the **Arizona Digital Design System** (az-digital/design): its `components-html` markup or `patches/` need matching changes
 - [ ] Changes **design tokens**: the change was made in az-digital/design first and `scss/_design-tokens*.scss` copied from it, not edited by hand
-- [ ] Should be backported to `2.x` (see "Triggering a Patch Release for Version 2.x" in RELEASES.md)
 
 ### Release notes
 
