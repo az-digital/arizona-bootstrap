@@ -63,3 +63,10 @@ View a failing run's report with `npx playwright show-report` (needs Node ≥
 - **Network variance.** Because both sites are fetched over the network,
   transient load times or CDN differences can occasionally cause noise. If a
   run is flaky, re-run it.
+- **Pages changed by JavaScript after load.** The test waits for known cases
+  before taking a screenshot: it turns off Chart.js animation (the dashboard
+  examples) and lays out the Masonry grid again once the fonts have loaded
+  (the masonry example).
+  Pages that needed one of these show a `settle` annotation in the report. If
+  another page keeps changing after load, add a wait for it in
+  `visual-regression.spec.ts` the same way.
