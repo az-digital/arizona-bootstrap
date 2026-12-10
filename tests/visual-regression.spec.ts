@@ -37,10 +37,67 @@ test.describe(`Visual regression (${PASS}: ${targetBase})`, () => {
 
   for (const pagePath of pages) {
     test(`screenshot: ${pagePath}`, async ({ page }) => {
+      // Chart.js (examples/dashboard and dashboard-rtl) animates charts on
+      // load, and a screenshot taken mid-animation differs from one taken
+      // after it. Playwright's `animations: 'disabled'` covers CSS
+      // animations only, not canvas drawing, and Chart.js isn't on the page
+      // yet when an init script runs. So catch the moment Chart.js defines
+      // window.Chart and turn its animation off before any chart is made.
+      await page.addInitScript(() => {
+        let chartJs: { defaults?: { animation?: unknown } } | undefined;
+        Object.defineProperty(window, 'Chart', {
+          configurable: true,
+          get: () => chartJs,
+          set: (value: typeof chartJs) => {
+            chartJs = value;
+            if (value?.defaults) {
+              value.defaults.animation = false;
+            }
+          },
+        });
+      });
+
       const response = await page.goto(`${targetBase}${pagePath}`, { waitUntil: 'networkidle' });
       if (!response || response.status() === 404) {
         test.skip();
         return;
+      }
+
+      if (await page.evaluate(() => (window as { Chart?: unknown }).Chart !== undefined)) {
+        test.info().annotations.push({ type: 'settle', description: 'Chart.js animation disabled' });
+      }
+
+      // Masonry (examples/masonry) is loaded async from a CDN and positions
+      // the cards once, measuring their heights at that moment. If the web
+      // font hasn't finished applying yet, those heights are off and the
+      // cards stay where they were put, so the layout differs from load to
+      // load. Wait for Masonry to start and for the fonts to be ready, then
+      // lay the grid out again (without its move animation) so the
+      // screenshot always shows the layout for the final card heights.
+      if ((await page.locator('[data-masonry]').count()) > 0) {
+        test.info().annotations.push({ type: 'settle', description: 'Re-ran Masonry layout after fonts loaded' });
+        type MasonryInstance = { options: { transitionDuration?: number | string }; layout: () => void };
+        type MasonryWindow = { Masonry?: { data: (element: Element) => MasonryInstance | undefined } };
+        await page.waitForFunction(
+          () => {
+            const { Masonry } = window as MasonryWindow;
+            return Masonry !== undefined
+              && Array.from(document.querySelectorAll('[data-masonry]')).every((element) => Masonry.data(element) !== undefined);
+          },
+          undefined,
+          { timeout: 10000 },
+        );
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          const { Masonry } = window as MasonryWindow;
+          for (const element of document.querySelectorAll('[data-masonry]')) {
+            const masonry = Masonry?.data(element);
+            if (masonry) {
+              masonry.options.transitionDuration = 0;
+              masonry.layout();
+            }
+          }
+        });
       }
 
       await page.waitForTimeout(500);
