@@ -797,6 +797,24 @@ Opening the `.navbar-toggler` launches a `.modal-fullscreen` dialog containing u
               </div>
             </div>
             <div id="navbar-az-fullscreen-nav-mobile-col" class="col-12 d-lg-none">
+              <!-- call-to-action items -->
+              <ul class="navbar-nav navbar-az-fullscreen-actions">
+                <li class="nav-item">
+                  <a class="nav-link" href="#">
+                    <span class="nav-link-text">Apply</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#">
+                    <span class="nav-link-text">Visit</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#">
+                    <span class="nav-link-text">Give</span>
+                  </a>
+                </li>
+              </ul>
               <!-- initial mobile nav items -->
               <div class="navbar-az-fullscreen-nav-mobile-menu-container">
                 <div class="navbar-az-fullscreen-modal-menu-nav-col navbar-az-fullscreen-modal-menu-nav-col-primary col-lg-4">
@@ -1054,7 +1072,7 @@ This behavior is initialized by `enableNavbarAzFullscreen()` and is included aut
 
 #### Mobile Modal Display
 On mobile devices, the fullscreen modal has a different presentation, enabled by the `enableNavbarAzFullscreenMobileNav()` JavaScript included with Arizona Bootstrap:
- - The Calls to Action menu is displayed below the search box instead of next to the menu toggle button.
+ - The Calls to Action menu is displayed below the search box instead of next to the menu toggle button. Add a `.navbar-az-fullscreen-actions` list without the `d-none d-lg-flex` classes as the first child of `#navbar-az-fullscreen-nav-mobile-col`, as in the [Modal Menu](#modal-menu) example. The script keeps this list at the top of the first menu page and restores it when the user returns there.
  - The menu is converted from a three-column collapsible menu to a paged display of the same three tiers of menu items. This display is enabled by JavaScript which parses the existing HTML for the desktop menu items. When the user scrolls a long list of menu items, a custom scroll shadow appears at the top of the list.
  - The footer menus are converted to additional menu pages, accessible from footer buttons at the bottom of the modal.
 
