@@ -29,7 +29,13 @@
 
   .badge {
     top: 0;
+  }
+
+  // Center a badge inside a wrapping element without changing the badge's
+  // display, so a badge next to text stays on the same line.
+  > :has(> .badge) {
     display: flex;
+    align-items: center;
   }
 }
 
